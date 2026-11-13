@@ -18,7 +18,7 @@ class Program
             {
                 ReflectionActivity reflectionActivity = new ReflectionActivity();
                 reflectionActivity.RunActivity();
-            }
+            } 
             else if (choice == 3)
             {
                 ListingActivity listingActivity = new ListingActivity();

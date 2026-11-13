@@ -7,7 +7,7 @@ class BreathingActivity : BaseActivity
     public void RunActivity()
     {
         // call StartActivity() method
-
+        StartActivity();
         RunCountDownMessage("Get Ready", 5);
         StartTimer();
         while (! HasTimerExpired())

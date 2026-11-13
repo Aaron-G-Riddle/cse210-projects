@@ -12,9 +12,13 @@ class BaseActivity
     }
     public void StartActivity()
     {
-        Console.Write("How long would you like to do this activty? - ");
+        Console.WriteLine($"""
+        Welcome to the {_activityName} activity!
+        {_description}
+        How long would you like to do this activty? - 
+        """);
+        // Console.Write("How long would you like to do this activty? - ");
         ObtainDuration();
-
     }
     public void StartTimer()
     {
