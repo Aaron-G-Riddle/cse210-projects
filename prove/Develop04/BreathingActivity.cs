@@ -1,7 +1,7 @@
 class BreathingActivity : BaseActivity
 {
 
-    public BreathingActivity(): base()
+    public BreathingActivity(): base("Breathing", "This acitivity will help you do mindful breathing.")
     {
     }
     public void RunActivity()
@@ -16,6 +16,6 @@ class BreathingActivity : BaseActivity
             RunCountDownMessage("Breathe out...", 6);
         }
 
-        // call EndActivity() method
+        EndActivity();
     }
 }

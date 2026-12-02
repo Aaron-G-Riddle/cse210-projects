@@ -6,9 +6,14 @@ class BaseActivity
     private DateTime _endTime;
     private string _activityName;
     private string _description;
+
     public BaseActivity()
     {
-        _duration = 30; // Replace with call to ObtainDuration();        
+    }
+    public BaseActivity(string name, string description)
+    {
+        _activityName = name;
+        _description = description;
     }
     public void StartActivity()
     {
@@ -17,7 +22,6 @@ class BaseActivity
         {_description}
         How long would you like to do this activty? - 
         """);
-        // Console.Write("How long would you like to do this activty? - ");
         ObtainDuration();
     }
     public void StartTimer()
@@ -45,6 +49,7 @@ class BaseActivity
         // DateTime now = DateTime.Now;
         DateTime endTime = DateTime.Now.AddSeconds(seconds);
         // for (int i = 0; i < seconds; i++)
+        Console.WriteLine($"{message}");
         while (DateTime.Now < endTime)
         {
             Console.Write("+");
@@ -61,6 +66,16 @@ class BaseActivity
             Console.Write("\b");
         }
         Console.CursorVisible = true;        
+    }
+    public void EndActivity()
+    {
+        Console.Clear();
+        RunSpinner("Well Done!", 3);
+        Console.Clear();
+        RunSpinner($"You have just completed the {_activityName} activity for {_duration} seconds.", 7);
+        Console.Clear();
+        RunSpinner("Returning to Menu ", 5);
+        Console.Clear();
     }
     private void ObtainDuration()
     {
