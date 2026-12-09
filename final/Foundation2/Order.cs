@@ -1,24 +1,43 @@
+using System.Reflection.Emit;
+
 class Order
 {
-    List<Product> _products = new List<Product>();
-    List<Customer> _customers = new List<Customer>();
-    public int GetTotalCost()
+    private List<Product> _products = new List<Product>();
+    private Customer _customer;
+    public Order(List<Product> products, Customer customer)
     {
-        
+        _products = products;
+        _customer = customer;
+    }
+    public double GetTotalCost()
+    {
+        double total = 0;
+
+        foreach(Product product in _products)
+        {
+            total += product.GetCost();
+        }
+
+        total += GetShippingCost();
+
+        return total;
     }
     public string GetPackingLabel()
     {
-        
+        string pack_label = "";
+        foreach (Product product in _products)
+        {
+            pack_label += $"Product: {product.GetProductName()} - ID: {product.GetProductID()}\n";
+        }
+        return pack_label;
     }
     public string GetShippingLabel()
     {
-        
+        return $"Name: {_customer.GetName()} - Address: {_customer.GetAddress()}";
     }
     public int GetShippingCost()
     {
-        Address address = new Address("", "", "", "");
-        address.InUSA();
-        if (true)
+        if (_customer.IsInUSA())
         {
             return 5;
         }

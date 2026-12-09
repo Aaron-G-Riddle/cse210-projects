@@ -22,8 +22,12 @@ class Address
             return false;
         }
     }
-    public void GetAll()
+    public string GetFullAddress()
     {
-        
+        return $"""
+        {_address}
+        {_city}, {_stateProv}
+        {_country}
+        """;
     }
 }

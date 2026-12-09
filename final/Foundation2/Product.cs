@@ -17,4 +17,12 @@ class Product
     {
         return _price * _quant;
     }
+    public string GetProductName()
+    {
+        return _name;
+    }
+    public int GetProductID()
+    {
+        return _productID;
+    }
 }
