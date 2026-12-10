@@ -29,11 +29,17 @@ class Order
         {
             pack_label += $"Product: {product.GetProductName()} - ID: {product.GetProductID()}\n";
         }
-        return pack_label;
+        return $"""
+        Packing Label
+        {pack_label}
+        """;
     }
     public string GetShippingLabel()
     {
-        return $"Name: {_customer.GetName()} - Address: {_customer.GetAddress()}";
+        return $"""
+        Shipping Label
+        Name: {_customer.GetName()} - Address: {_customer.GetAddress()}
+        """;
     }
     public int GetShippingCost()
     {

@@ -21,11 +21,16 @@ class Program
         Order order2 = new Order([pro4, pro5, pro6], customer2);
 
         Console.WriteLine(order1.GetShippingLabel());
+        Console.WriteLine();
         Console.WriteLine(order1.GetPackingLabel());
-        Console.WriteLine($"Total: {order1.GetTotalCost()}");
+        Console.WriteLine($"Total: ${order1.GetTotalCost()}");
+        Console.WriteLine();
+
+        Console.WriteLine("--------------------------------------------------");
 
         Console.WriteLine(order2.GetShippingLabel());
+        Console.WriteLine();
         Console.WriteLine(order2.GetPackingLabel());
-        Console.WriteLine($"Total: {order2.GetTotalCost()}");
+        Console.WriteLine($"Total: ${order2.GetTotalCost()}");
     }
 }
